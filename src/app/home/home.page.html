@@ -1,0 +1,99 @@
+<ion-header [translucent]="true">
+  <ion-toolbar class="home-toolbar">
+    <ion-title class="app-title">BiblioReference App</ion-title>
+
+    <ion-buttons slot="end">
+      <ion-button fill="clear" class="header-btn" (click)="goToNosotros()">
+        <ion-icon name="people-outline" slot="start"></ion-icon>
+        Nosotros
+      </ion-button>
+
+      <ion-button fill="clear" class="header-btn" (click)="goToSaved()">
+        <ion-icon name="library-outline" slot="start"></ion-icon>
+        Guardados
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+<!-- CONTENT -->
+<ion-content class="ion-padding page-search">
+
+  <!-- PERFIL USUARIO -->
+  <ion-card class="profile-card">
+    <ion-card-content>
+      <div class="profile-box">
+        <ion-icon name="person-circle-outline" class="profile-icon"></ion-icon>
+        <div class="profile-text">
+          <h1>Bienvenido</h1>
+          <p>{{ userEmail$ | async }}</p>
+        </div>
+      </div>
+
+      <ion-button expand="block" class="btn-primary btn-profile" (click)="goToSaved()">
+        Ver biblioteca guardada
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- CARD BÚSQUEDA -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Buscar libros</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <ion-segment [(ngModel)]="searchMode" (ionChange)="onSearchModeChange($event)" class="mode-segment">
+        <ion-segment-button *ngFor="let m of modes" [value]="m.value">
+          <ion-label>{{ m.label }}</ion-label>
+        </ion-segment-button>
+      </ion-segment>
+
+      <p class="hint">{{ modeHint }}</p>
+
+      <ion-item *ngIf="searchMode==='idioma'" lines="none" class="input-item">
+        <ion-label position="stacked">Código de idioma (ISO 639-1)</ion-label>
+        <ion-input [(ngModel)]="languageCode" placeholder="es, en…"></ion-input>
+      </ion-item>
+
+      <ion-item lines="none" class="input-item">
+        <ion-label position="stacked">Término</ion-label>
+        <ion-input [(ngModel)]="queryText" placeholder="Escribe aquí…" (keyup.enter)="search()"></ion-input>
+      </ion-item>
+
+      <ion-button expand="block" class="btn-primary" (click)="search()" [disabled]="loading">
+        <ion-spinner *ngIf="loading" name="crescent"></ion-spinner>
+        <span *ngIf="!loading">Buscar</span>
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- RESULTADOS -->
+  <section *ngIf="results.length" class="results-grid">
+    <ion-card *ngFor="let v of results; trackBy: trackById" class="result-card">
+      <div class="result-media">
+        <img *ngIf="v.volumeInfo.imageLinks?.thumbnail" [src]="v.volumeInfo.imageLinks.thumbnail" alt="Portada"/>
+      </div>
+      <ion-card-header>
+        <ion-card-subtitle *ngIf="v.volumeInfo.authors?.length" class="card-subtitle">
+          {{ v.volumeInfo.authors.join(', ') }}
+        </ion-card-subtitle>
+        <ion-card-title class="card-title">{{ v.volumeInfo.title }}</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <p *ngIf="v.volumeInfo.publishedDate" class="meta">Publicado: {{ v.volumeInfo.publishedDate }}</p>
+        <p *ngIf="v.volumeInfo.language" class="meta">Idioma: {{ v.volumeInfo.language }}</p>
+        <p *ngIf="v.volumeInfo.description" class="snippet">
+          {{ v.volumeInfo.description | slice:0:220 }}<span *ngIf="v.volumeInfo.description.length>220">…</span>
+        </p>
+        <ion-button size="small" class="btn-primary" (click)="promptSave(v)">Guardar</ion-button>
+        <a *ngIf="v.volumeInfo.previewLink" [href]="v.volumeInfo.previewLink" target="_blank">Vista previa</a>
+      </ion-card-content>
+    </ion-card>
+  </section>
+
+  <!-- SIN RESULTADOS -->
+  <p *ngIf="!loading && results.length===0 && queryText" class="empty-card">
+    No se encontraron resultados
+  </p>
+
+</ion-content>

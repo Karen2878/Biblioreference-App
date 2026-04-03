@@ -1,0 +1,114 @@
+<ion-header [translucent]="true">
+  <ion-toolbar class="app-toolbar">
+
+    <!-- IZQUIERDA: título -->
+    <ion-title class="app-title" slot="start">
+      Biblioteca Guardada
+    </ion-title>
+
+    <!-- DERECHA: botones -->
+    <ion-buttons slot="end">
+      <ion-button class="toolbar-btn" (click)="goHome()">
+        <ion-icon slot="start" name="home-outline"></ion-icon>
+        Home
+      </ion-button>
+
+      <ion-button class="toolbar-btn" (click)="logout()">
+        <ion-icon slot="start" name="log-out-outline"></ion-icon>
+        Salir
+      </ion-button>
+    </ion-buttons>
+
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding page-saved">
+  <section class="intro">
+    <h1 class="page-heading">Tu biblioteca</h1>
+    <p class="page-lead">
+      Filtra por etiqueta o temática. Cada obra guardada incluye la etiqueta que definiste al
+      añadirla.
+    </p>
+  </section>
+
+  <ion-card class="filter-card">
+    <ion-card-content>
+      <ion-item lines="none" class="filter-item">
+        <ion-label position="stacked">Filtrar por etiqueta / temática</ion-label>
+        <ion-select
+          interface="popover"
+          placeholder="Todas"
+          [(ngModel)]="themeFilter"
+          (ionChange)="applyFilter()"
+        >
+          <ion-select-option value="">Todas</ion-select-option>
+          <ion-select-option *ngFor="let th of themes" [value]="th">
+            {{ th }}
+          </ion-select-option>
+        </ion-select>
+      </ion-item>
+    </ion-card-content>
+  </ion-card>
+
+  <div *ngIf="loading" class="state">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Cargando referencias…</p>
+  </div>
+
+  <div *ngIf="!loading && filtered.length === 0" class="state empty">
+    <ion-icon name="bookmark-outline" class="big-icon"></ion-icon>
+    <p *ngIf="!all.length">
+      Aún no hay referencias guardadas. Usa la pestaña Buscar y guarda obras con una etiqueta.
+    </p>
+    <p *ngIf="all.length && themeFilter">
+      No hay referencias con esta etiqueta. Prueba otra o limpia el filtro.
+    </p>
+  </div>
+
+  <div class="saved-grid" *ngIf="!loading && filtered.length">
+    <ion-card *ngFor="let r of filtered" class="saved-card">
+      <div class="saved-media">
+        <img
+          *ngIf="r.thumbnail"
+          [src]="r.thumbnail"
+          [alt]="r.title"
+          loading="lazy"
+        />
+        <div *ngIf="!r.thumbnail" class="thumb-fallback">
+          <ion-icon name="book-outline"></ion-icon>
+        </div>
+      </div>
+      <ion-card-header>
+        <ion-chip class="theme-chip" outline="true">{{ r.theme }}</ion-chip>
+        <ion-card-title class="card-title-sm">{{ r.title }}</ion-card-title>
+        <ion-card-subtitle *ngIf="r.authors?.length">
+          {{ r.authors.join(', ') }}
+        </ion-card-subtitle>
+      </ion-card-header>
+      <ion-card-content>
+        <p class="meta" *ngIf="r.publishedDate">Publicación: {{ r.publishedDate }}</p>
+        <p class="meta" *ngIf="r.publisher">Editorial: {{ r.publisher }}</p>
+        <div class="actions">
+          <ion-button
+            *ngIf="r.previewLink"
+            size="small"
+            fill="outline"
+            [href]="r.previewLink"
+            target="_blank"
+            rel="noopener"
+          >
+            Vista previa
+          </ion-button>
+          <ion-button
+            size="small"
+            color="danger"
+            fill="outline"
+            (click)="confirmDelete(r)"
+          >
+            Quitar
+          </ion-button>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>

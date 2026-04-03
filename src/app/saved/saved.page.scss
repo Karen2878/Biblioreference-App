@@ -1,0 +1,229 @@
+.page-saved {
+  --background: var(--biblio-bg);
+}
+
+/* ====================================================
+   HEADER SAVED — MISMO ESTILO QUE HOME
+   ==================================================== */
+.app-toolbar {
+  --background: linear-gradient(135deg, var(--biblio-toolbar-start), var(--biblio-toolbar-end));
+  padding-top: env(safe-area-inset-top, 0);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: var(--biblio-shadow);
+  border-radius: 0; /* rectangular */
+}
+
+/* Contenedor izquierda */
+.toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Título alineado a la izquierda */
+.app-title {
+  width: 100%;
+  text-align: left !important;
+  padding-inline-start: 16px;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #fff;
+  white-space: nowrap;
+}
+
+/* Botones derecha */
+ion-buttons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.toolbar-btn {
+  --background: transparent;
+  --background-activated: transparent;
+  --background-focused: transparent;
+  --background-hover: transparent;
+  --ripple-color: transparent;
+  --color: #fff;
+  font-weight: 600;
+  padding: 0 8px;
+}
+
+/* Hover sin azul */
+.toolbar-btn:hover {
+  opacity: 0.85;
+}
+
+/* ====================================================
+   INTRO / TITULOS
+   ==================================================== */
+.intro {
+  margin-bottom: 1rem;
+}
+
+.page-heading {
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin: 0 0 0.35rem;
+  color: #4b1979; /* morado oscuro */
+}
+
+.page-lead {
+  margin: 0;
+  color: var(--biblio-muted);
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+/* ====================================================
+   FILTER CARD
+   ==================================================== */
+.filter-card {
+  border-radius: var(--biblio-radius);
+  border: 1px solid var(--biblio-border);
+  box-shadow: var(--biblio-shadow);
+  background: var(--biblio-surface);
+  margin-bottom: 1.25rem;
+}
+
+.filter-item {
+  --background: transparent;
+}
+
+/* ====================================================
+   STATE / EMPTY
+   ==================================================== */
+.state {
+  text-align: center;
+  padding: 2rem 1rem;
+  color: var(--biblio-muted);
+}
+
+.state.empty .big-icon {
+  font-size: 3rem;
+  margin-bottom: 0.75rem;
+  opacity: 0.5;
+}
+
+/* ====================================================
+   GRID DE LIBROS GUARDADOS
+   ==================================================== */
+.saved-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+}
+
+@media (min-width: 768px) {
+  .saved-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ====================================================
+   CARD GUARDADOS
+   ==================================================== */
+.saved-card {
+  border-radius: var(--biblio-radius);
+  border: 1px solid var(--biblio-border);
+  box-shadow: var(--biblio-shadow);
+  background: var(--biblio-surface);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.saved-media {
+  width: 100%;
+  height: 220px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(160deg, #f8fafc, #eef2ff);
+}
+
+.saved-media img {
+  width: auto;
+  height: 100%;
+  object-fit: cover;
+}
+
+.thumb-fallback {
+  font-size: 3rem;
+  color: var(--biblio-muted);
+}
+
+.card-title-sm {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #4b1979; /* morado oscuro */
+}
+
+.meta {
+  font-size: 0.82rem;
+  color: var(--biblio-muted);
+  margin: 0.2rem 0;
+}
+
+/* ====================================================
+   BOTONES
+   ==================================================== */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: auto; /* si se usa botón al final de card */
+}
+
+ion-button.btn-primary,
+.saved-card ion-button {
+  --background: linear-gradient(135deg, var(--biblio-accent), var(--biblio-accent-end));
+  --color: #fff;
+  --box-shadow: 0 8px 25px rgba(123,92,255,0.25);
+  --border-radius: var(--biblio-radius);
+  font-weight: 600;
+  min-height: 44px;
+  transition: all 0.25s ease;
+  --ripple-color: transparent;
+  --background-activated: linear-gradient(135deg, var(--biblio-accent), var(--biblio-accent-end));
+  --background-hover: linear-gradient(135deg, #9d77ff, #b196ff);
+}
+
+ion-button.btn-primary:hover,
+.saved-card ion-button:hover {
+  transform: translateY(-1px);
+  --box-shadow: 0 10px 28px rgba(123,92,255,0.35);
+  color: #fff !important;
+}
+
+/* ====================================================
+   RESPONSIVE HEADER SAVED
+   ==================================================== */
+@media (max-width: 480px) {
+  /* mantener tamaño normal */
+  .app-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    text-align: left !important;
+  }
+
+  /* solo iconos en móvil */
+  .toolbar-btn {
+    font-size: 0;
+    --padding-start: 8px;
+    --padding-end: 8px;
+    min-width: auto;
+  }
+
+  .toolbar-btn ion-icon {
+    font-size: 1.1rem;
+    margin: 0;
+  }
+
+  ion-buttons {
+    gap: 4px;
+  }
+}

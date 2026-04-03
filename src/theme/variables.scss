@@ -1,0 +1,17 @@
+// BiblioReference — tema 2026 (Ionic + variables CSS)
+/* src/theme/variables.scss */
+:root {
+  --biblio-bg: #f5f0ff;
+  --biblio-surface: #ffffff;
+  --biblio-text: #2c2a33;
+  --biblio-text-secondary: #5c5b66;
+  --biblio-muted: #9a94ae;
+  --biblio-border: #e0dff3;
+  --biblio-accent: #7b5cff;
+  --biblio-accent-end: #9d77ff;
+  --biblio-toolbar-start: #7b5cff;
+  --biblio-toolbar-end: #9d77ff;
+  --biblio-shadow: 0 4px 15px rgba(0,0,0,0.08);
+  --biblio-hover-shadow: 0 8px 25px rgba(123,92,255,0.25);
+  --biblio-radius: 14px;
+}

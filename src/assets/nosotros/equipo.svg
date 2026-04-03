@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400" role="img" aria-labelledby="title desc">
+  <title id="title">Equipo BiblioReference</title>
+  <desc id="desc">Ilustración abstracta para sustituir por foto del equipo</desc>
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6366f1"/>
+      <stop offset="55%" stop-color="#8b5cf6"/>
+      <stop offset="100%" stop-color="#22d3ee"/>
+    </linearGradient>
+    <radialGradient id="r" cx="30%" cy="20%" r="70%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="400" rx="28" fill="url(#g)"/>
+  <rect width="640" height="400" rx="28" fill="url(#r)"/>
+  <g fill="#ffffff" opacity="0.92">
+    <path d="M120 255c0-55 45-100 100-100s100 45 100 100H120zm200 0c0-55 45-100 100-100s100 45 100 100H320z" opacity="0.35"/>
+    <circle cx="220" cy="175" r="38"/>
+    <circle cx="420" cy="175" r="38"/>
+  </g>
+  <text x="320" y="345" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, system-ui, sans-serif" font-size="22" font-weight="700" opacity="0.95">
+    Sustituye esta imagen por la foto del equipo
+  </text>
+</svg>

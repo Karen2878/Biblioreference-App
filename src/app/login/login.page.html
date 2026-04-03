@@ -1,0 +1,59 @@
+<ion-content [fullscreen]="true" class="ion-padding auth-page">
+  <div class="auth-wrap">
+    <header class="auth-brand">
+      <h1>BiblioReference App</h1>
+      <p>Inicia sesión para acceder a tu biblioteca personal.</p>
+    </header>
+
+    <ion-card class="auth-card">
+      <ion-card-header>
+        <ion-card-title>Entrar</ion-card-title>
+        <ion-card-subtitle>Correo y contraseña obligatorios</ion-card-subtitle>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-item lines="full" class="auth-field">
+          <ion-input
+            type="email"
+            inputmode="email"
+            autocomplete="email"
+            label="Correo electrónico"
+            labelPlacement="stacked"
+            [(ngModel)]="email"
+            (keyup.enter)="submit()"
+          ></ion-input>
+        </ion-item>
+        <ion-item lines="full" class="auth-field">
+          <ion-input
+            type="password"
+            autocomplete="current-password"
+            label="Contraseña"
+            labelPlacement="stacked"
+            placeholder="Escribe tu contraseña"
+            [(ngModel)]="password"
+            (keyup.enter)="submit()"
+          >
+            <ion-input-password-toggle slot="end"></ion-input-password-toggle>
+          </ion-input>
+        </ion-item>
+        <p class="field-hint">
+          Usa el ícono del ojo para ver u ocultar la contraseña.
+        </p>
+
+        <ion-button
+          expand="block"
+          class="btn-primary"
+          (click)="submit()"
+          [disabled]="loading"
+        >
+          <ion-spinner *ngIf="loading" name="crescent" class="btn-spinner"></ion-spinner>
+          <span *ngIf="!loading">Iniciar sesión</span>
+        </ion-button>
+
+        <p class="auth-alt">
+          ¿No tienes cuenta?
+          <a routerLink="/register">Regístrate</a>
+        </p>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>

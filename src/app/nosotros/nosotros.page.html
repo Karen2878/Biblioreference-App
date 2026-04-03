@@ -1,0 +1,58 @@
+<ion-header [translucent]="true">
+  <ion-toolbar class="app-toolbar">
+    <ion-title class="page-title">Nosotros</ion-title>
+
+    <ion-buttons slot="end">
+      <ion-button fill="clear" class="header-btn" (click)="goHome()">
+        <ion-icon name="home-outline" slot="start"></ion-icon>
+        Home
+      </ion-button>
+
+      <ion-button fill="clear" class="header-btn" (click)="logout()">
+        <ion-icon name="log-out-outline" slot="start"></ion-icon>
+        Salir
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding page-about">
+  <section class="about-hero">
+    <div class="image-frame">
+      <img
+        src="assets/nosotros/logo.jpg"
+        alt="Imagen del equipo BiblioReference"
+        width="320"
+        height="200"
+      />
+    </div>
+    <h1 class="brand">BiblioReference App</h1>
+    <p class="tagline">
+      Biblioteca en línea con búsqueda en Google Books y referencias personales.
+  </section>
+
+  <ion-card class="team-card">
+    <ion-card-header>
+      <ion-card-title class="card-title">Equipo</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ul class="names">
+        <li>
+          <ion-icon name="person-circle-outline" aria-hidden="true"></ion-icon>
+          <span>Nicolás Hernández Flórez</span>
+        </li>
+        <li>
+          <ion-icon name="person-circle-outline" aria-hidden="true"></ion-icon>
+          <span>Karen Sofía Rueda Piñeros</span>
+        </li>
+      </ul>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card class="subject-card">
+    <ion-card-header>
+      <ion-card-subtitle class="label-muted">Programación Móvil</ion-card-subtitle>
+      <ion-card-title class="card-title">Proyecto académico</ion-card-title>
+    </ion-card-header>
+  </ion-card>
+</ion-content>

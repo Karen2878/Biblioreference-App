@@ -1,0 +1,75 @@
+<ion-content [fullscreen]="true" class="ion-padding auth-page">
+  <div class="auth-wrap">
+    <header class="auth-brand">
+      <h1>Crear cuenta</h1>
+      <p>Regístrate para guardar referencias solo visibles para ti.</p>
+    </header>
+
+    <ion-card class="auth-card">
+      <ion-card-header>
+        <ion-card-title>Registro</ion-card-title>
+        <ion-card-subtitle>
+          Completa correo, contraseña (mín. 6 caracteres) y confirma la contraseña
+        </ion-card-subtitle>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-item lines="full" class="auth-field">
+          <ion-input
+            type="email"
+            inputmode="email"
+            autocomplete="email"
+            label="Correo electrónico"
+            labelPlacement="stacked"
+            [(ngModel)]="email"
+            (keyup.enter)="submit()"
+          ></ion-input>
+        </ion-item>
+        <ion-item lines="full" class="auth-field">
+          <ion-input
+            type="password"
+            autocomplete="new-password"
+            label="Contraseña"
+            labelPlacement="stacked"
+            placeholder="Mínimo 6 caracteres"
+            [(ngModel)]="password"
+            (keyup.enter)="submit()"
+          >
+            <ion-input-password-toggle slot="end"></ion-input-password-toggle>
+          </ion-input>
+        </ion-item>
+        <ion-item lines="full" class="auth-field">
+          <ion-input
+            type="password"
+            autocomplete="new-password"
+            label="Confirmar contraseña"
+            labelPlacement="stacked"
+            placeholder="Repite la misma contraseña"
+            [(ngModel)]="confirmPassword"
+            (keyup.enter)="submit()"
+          >
+            <ion-input-password-toggle slot="end"></ion-input-password-toggle>
+          </ion-input>
+        </ion-item>
+        <p class="field-hint">
+          Debes escribir la contraseña dos veces y que coincidan. Usa el ícono del ojo en cada
+          campo para ver u ocultar lo que escribes.
+        </p>
+
+        <ion-button
+          expand="block"
+          class="btn-primary"
+          (click)="submit()"
+          [disabled]="loading"
+        >
+          <ion-spinner *ngIf="loading" name="crescent" class="btn-spinner"></ion-spinner>
+          <span *ngIf="!loading">Registrarme</span>
+        </ion-button>
+
+        <p class="auth-alt">
+          ¿Ya tienes cuenta?
+          <a routerLink="/login">Inicia sesión</a>
+        </p>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>

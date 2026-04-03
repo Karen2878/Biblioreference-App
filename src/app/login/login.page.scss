@@ -1,0 +1,136 @@
+/* ====================================================
+   PAGINA DE AUTENTICACION
+   ==================================================== */
+.auth-page {
+  --background: var(--biblio-bg);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+/* Contenedor central */
+.auth-wrap {
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+  padding: max(2rem, env(safe-area-inset-top)) 1rem env(safe-area-inset-bottom);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Marca / título */
+.auth-brand {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.auth-brand h1 {
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin: 0 0 0.5rem;
+  color: #4b1979; /* morado principal */
+}
+
+.auth-brand p {
+  margin: 0;
+  color: var(--biblio-muted);
+  line-height: 1.45;
+  font-size: 0.95rem;
+}
+
+/* Card de login/registro */
+.auth-card {
+  width: 100%;
+  border-radius: var(--biblio-radius);
+  border: 1px solid var(--biblio-border);
+  box-shadow: var(--biblio-shadow);
+  background: var(--biblio-surface);
+  padding: 1.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* Campos de formulario */
+.auth-field {
+  --background: transparent;
+  margin-bottom: 0.75rem;
+}
+
+.auth-field ion-input {
+  width: 100%;
+  --padding-start: 0.75rem;
+  --padding-end: 0.75rem;
+}
+
+/* Hint debajo del input */
+.field-hint {
+  font-size: 0.85rem;
+  color: var(--biblio-muted);
+  margin: 0 0 0.25rem;
+  line-height: 1.4;
+}
+
+/* Botón principal */
+.btn-primary {
+  --background: linear-gradient(135deg, var(--biblio-accent), var(--biblio-accent-end));
+  --color: #fff;
+  --box-shadow: 0 8px 25px rgba(123, 92, 255, 0.25);
+  --border-radius: var(--biblio-radius);
+  font-weight: 600;
+  min-height: 48px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.25s ease;
+  --ripple-color: transparent;
+  --background-activated: linear-gradient(135deg, var(--biblio-accent), var(--biblio-accent-end));
+  --background-hover: linear-gradient(135deg, #9d77ff, #b196ff); /* sin azul */
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  --box-shadow: 0 10px 28px rgba(123, 92, 255, 0.35);
+  color: #fff !important;
+}
+
+.btn-spinner {
+  margin-right: 0.5rem;
+}
+
+/* Texto alternativo (registro / login) */
+.auth-alt {
+  text-align: center;
+  margin: 1.25rem 0 0;
+  font-size: 0.92rem;
+  color: var(--biblio-muted);
+}
+
+.auth-alt a {
+  color: var(--biblio-accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* ====================================================
+   RESPONSIVE
+   ==================================================== */
+@media (max-width: 480px) {
+  .auth-brand h1 {
+    font-size: 1.5rem;
+  }
+
+  .auth-card {
+    padding: 1rem;
+  }
+
+  .btn-primary {
+    min-height: 44px;
+    font-size: 0.95rem;
+  }
+}

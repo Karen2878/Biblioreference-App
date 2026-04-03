@@ -1,0 +1,13 @@
+{
+  "name": "BiblioReference-App",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular",
+  "proxies": [
+    {
+      "path": "/books",
+      "proxyUrl": "https://www.googleapis.com/books/v1"
+    }
+  ]
+}

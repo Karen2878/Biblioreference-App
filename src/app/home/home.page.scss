@@ -1,0 +1,286 @@
+/* ====================================================
+   HEADER HOME RECTANGULAR
+   ==================================================== */
+.home-toolbar {
+  --background: linear-gradient(
+    135deg,
+    var(--biblio-toolbar-start),
+    var(--biblio-toolbar-end)
+  );
+  --color: #fff;
+  box-shadow: var(--biblio-shadow);
+  border-radius: 0 !important;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Título */
+.app-title {
+  text-align: left;
+  padding-inline-start: 16px;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #fff;
+  white-space: nowrap;
+}
+
+/* Botones del header */
+.header-btn {
+  --background: transparent;
+  --background-hover: transparent;
+  --background-focused: transparent;
+  --background-activated: transparent;
+  --background-hover-opacity: 0;
+  --background-focused-opacity: 0;
+  --background-activated-opacity: 0;
+  --ripple-color: transparent;
+  --color: #fff;
+
+  font-weight: 600;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.header-btn ion-icon {
+  font-size: 1.1rem;
+  margin-right: 4px;
+}
+
+/* ====================================================
+   PAGE BACKGROUND
+   ==================================================== */
+.page-search {
+  background: var(--biblio-bg);
+  min-height: 100vh;
+  color: var(--biblio-text);
+  padding-bottom: 1rem;
+}
+
+/* ====================================================
+   PERFIL
+   ==================================================== */
+.profile-card {
+  margin-bottom: 20px;
+  border-radius: var(--biblio-radius);
+  background: var(--biblio-surface);
+  box-shadow: var(--biblio-shadow);
+  padding: 16px;
+}
+
+.profile-box {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.profile-icon {
+  font-size: 90px;
+  color: var(--biblio-accent);
+}
+
+.profile-text h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0 0 4px 0;
+  color: #4b1979;
+}
+
+.profile-text p {
+  font-size: 1rem;
+  color: var(--biblio-text-secondary);
+  margin: 0;
+}
+
+/* ====================================================
+   BOTONES PRINCIPALES
+   ==================================================== */
+ion-button.btn-primary,
+ion-button.btn-profile {
+  --background: linear-gradient(
+    135deg,
+    var(--biblio-accent),
+    var(--biblio-accent-end)
+  );
+  --color: #fff;
+  --box-shadow: 0 8px 25px rgba(123, 92, 255, 0.25);
+  --border-radius: var(--biblio-radius);
+  font-weight: 600;
+  min-height: 48px;
+  transition: all 0.25s ease;
+  --ripple-color: transparent;
+  --background-activated: linear-gradient(
+    135deg,
+    var(--biblio-accent),
+    var(--biblio-accent-end)
+  );
+  --background-hover: linear-gradient(135deg, #9d77ff, #b196ff);
+}
+
+ion-button.btn-primary:hover,
+ion-button.btn-profile:hover {
+  transform: translateY(-1px);
+  --box-shadow: 0 10px 28px rgba(123, 92, 255, 0.35);
+  color: #fff !important;
+}
+
+/* ====================================================
+   CARD BUSQUEDA
+   ==================================================== */
+ion-card {
+  border-radius: var(--biblio-radius);
+  box-shadow: var(--biblio-shadow);
+  border: 1px solid var(--biblio-border);
+  background: var(--biblio-surface);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+ion-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--biblio-hover-shadow);
+}
+
+ion-card ion-card-title {
+  color: #4b1979;
+}
+
+/* ====================================================
+   GRID DE RESULTADOS
+   ==================================================== */
+.results-grid {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  justify-items: center;
+  margin-top: 1rem;
+}
+
+/* ====================================================
+   RESULT CARD
+   ==================================================== */
+.result-card {
+  width: 100%;
+  max-width: 200px;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--biblio-radius);
+  overflow: hidden;
+  box-shadow: var(--biblio-shadow);
+  background: var(--biblio-surface);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.result-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--biblio-hover-shadow);
+}
+
+.result-media {
+  width: 100%;
+  height: 250px;
+  overflow: hidden;
+  border-bottom: 1px solid var(--biblio-border);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.result-media img {
+  width: auto;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.result-media img:hover {
+  transform: scale(1.05);
+}
+
+.result-card ion-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex-grow: 1;
+}
+
+.card-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #4b1979;
+  margin-bottom: 0.25rem;
+}
+
+.card-subtitle {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--biblio-text-secondary);
+}
+
+.meta,
+.snippet {
+  font-size: 0.8rem;
+  color: var(--biblio-text-secondary);
+  line-height: 1.4;
+  flex-grow: 1;
+}
+
+.result-card ion-button {
+  margin-top: auto;
+  --border-radius: var(--biblio-radius);
+  --background: linear-gradient(
+    135deg,
+    var(--biblio-accent),
+    var(--biblio-accent-end)
+  );
+  --box-shadow: 0 8px 25px rgba(123, 92, 255, 0.25);
+  color: #fff;
+  --ripple-color: transparent;
+  --background-activated: linear-gradient(
+    135deg,
+    var(--biblio-accent),
+    var(--biblio-accent-end)
+  );
+  --background-hover: linear-gradient(135deg, #9d77ff, #b196ff);
+}
+
+.result-card ion-button:hover {
+  transform: translateY(-1px);
+  --box-shadow: 0 10px 28px rgba(123, 92, 255, 0.35);
+}
+
+.result-card a {
+  font-size: 0.8rem;
+  color: var(--biblio-accent);
+  text-decoration: none;
+  margin-top: 0.25rem;
+  transition: color 0.2s;
+}
+
+.result-card a:hover {
+  color: var(--biblio-accent-end);
+}
+
+/* ====================================================
+   RESPONSIVE HEADER — MISMO TAMAÑO QUE SAVED
+   ==================================================== */
+@media (max-width: 480px) {
+  /* Mantener mismo tamaño del título que saved */
+  .app-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    padding-inline-start: 16px;
+  }
+
+  /* Solo ocultar texto, mantener tamaño */
+  .header-btn {
+    font-size: 0;
+    --padding-start: 8px;
+    --padding-end: 8px;
+  }
+
+  .header-btn ion-icon {
+    font-size: 1.1rem;
+    margin-right: 0;
+  }
+}

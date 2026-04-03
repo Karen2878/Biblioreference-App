@@ -1,0 +1,170 @@
+/* ====================================================
+   PAGE
+   ==================================================== */
+.page-about {
+  --background: var(--biblio-bg);
+}
+
+/* ====================================================
+   HEADER ESTILO SAVED
+   ==================================================== */
+.app-toolbar {
+  --background: linear-gradient(
+    135deg,
+    var(--biblio-toolbar-start) 0%,
+    var(--biblio-toolbar-end) 100%
+  );
+  --color: #fff;
+  --border-width: 0;
+  padding-top: env(safe-area-inset-top, 0);
+  box-shadow: var(--biblio-shadow);
+  border-radius: 0 !important;
+}
+
+/* Título */
+.app-toolbar ion-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.page-title {
+  text-align: left !important;
+  padding-inline-start: 16px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+/* Botones header */
+.toolbar-link,
+.header-btn {
+  --background: transparent;
+  --background-hover: transparent;
+  --background-focused: transparent;
+  --background-activated: transparent;
+  --background-hover-opacity: 0;
+  --background-focused-opacity: 0;
+  --background-activated-opacity: 0;
+  --ripple-color: transparent;
+  --box-shadow: none;
+  --color: rgba(255, 255, 255, 0.95);
+
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+/* Iconos botones */
+.header-btn ion-icon,
+.toolbar-link ion-icon {
+  font-size: 1.1rem;
+  margin-right: 4px;
+}
+
+/* ====================================================
+   HERO
+   ==================================================== */
+.about-hero {
+  text-align: center;
+  margin-bottom: 1.25rem;
+}
+
+.image-frame {
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto 1rem;
+  padding: 12px;
+  border-radius: 24px;
+  background: var(--biblio-surface);
+  border: 1px solid var(--biblio-border);
+  box-shadow: var(--biblio-shadow);
+  overflow: hidden; /* evita que sobresalga */
+}
+
+.image-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+/* Marca principal */
+.brand {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin: 0 0 0.35rem;
+
+  /* morado oscuro */
+  color: #4b2e83;
+}
+
+/* Descripción */
+.tagline {
+  margin: 0 auto;
+  max-width: 520px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+
+  /* morado claro */
+  color: #7a5cc9;
+}
+
+/* ====================================================
+   CARDS
+   ==================================================== */
+.team-card,
+.subject-card {
+  border-radius: 18px;
+  border: 1px solid var(--biblio-border);
+  box-shadow: var(--biblio-shadow);
+  background: var(--biblio-surface);
+}
+
+.label-muted {
+  color: var(--biblio-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.72rem;
+}
+
+.card-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.names {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.names li {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-weight: 600;
+  color: var(--biblio-text);
+  font-size: 1.05rem;
+}
+
+.names ion-icon {
+  font-size: 1.75rem;
+  color: var(--biblio-accent);
+}
+
+.subject-name {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0 0 0.5rem;
+  color: var(--biblio-text);
+}
+
+.subject-note {
+  margin: 0;
+  color: var(--biblio-muted);
+  line-height: 1.45;
+}
